@@ -15,7 +15,7 @@ PBKDF2_ITERATIONS = 600_000
 
 def hash_password(password: str) -> str:
     """Hash a plaintext password using PBKDF2-HMAC-SHA256 with a random salt."""
-    salt = secrets.token_hex(12)  # 24 hex characters, matching Phase 2 seed format
+    salt = secrets.token_hex(12)
     derived = hashlib.pbkdf2_hmac(
         "sha256",
         password.encode("utf-8"),
@@ -47,7 +47,6 @@ def verify_password(password: str, stored_hash: str) -> bool:
         ).hex()
         return hmac.compare_digest(derived, expected_hex)
 
-    # Fallback support for raw hex SHA-256 hashes if ever encountered
     if len(stored_hash) == 64:
         candidate = hashlib.sha256(password.encode("utf-8")).hexdigest()
         return hmac.compare_digest(candidate, stored_hash.lower())

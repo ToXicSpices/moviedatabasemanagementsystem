@@ -11,12 +11,10 @@ export default function MovieDetailPage({ showToast }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Rating form state
   const [ratingValue, setRatingValue] = useState(8.5);
   const [reviewText, setReviewText] = useState('');
   const [savingRating, setSavingRating] = useState(false);
 
-  // Add to watchlist form state
   const [selectedWatchlistId, setSelectedWatchlistId] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('planned');
   const [savingWatchlist, setSavingWatchlist] = useState(false);
@@ -164,7 +162,6 @@ export default function MovieDetailPage({ showToast }) {
       </section>
 
       <div className="detail-grid">
-        {/* Left column: Cast & Reviews */}
         <div>
           <section className="panel">
             <div className="section-header">
@@ -220,7 +217,6 @@ export default function MovieDetailPage({ showToast }) {
           </section>
         </div>
 
-        {/* Right column: Watchlist & Rating Actions */}
         <div>
           <section className="panel">
             <h2 className="section-title" style={{ marginBottom: 10 }}>

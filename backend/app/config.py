@@ -5,7 +5,6 @@ from pathlib import Path
 import os
 from dotenv import load_dotenv
 
-# Load backend/.env if present
 _ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 if _ENV_PATH.exists():
     load_dotenv(_ENV_PATH)

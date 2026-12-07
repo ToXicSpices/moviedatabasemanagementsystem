@@ -21,10 +21,6 @@ router = APIRouter(
 )
 
 
-# ---------------------------------------------------------------------------
-# Movies CRUD
-# ---------------------------------------------------------------------------
-
 def _sync_movie_relations(cur, movie_id: int, payload: MoviePayload) -> None:
     cur.execute("DELETE FROM movie_genre WHERE movie_id = %s", (movie_id,))
     for genre_id in sorted(set(payload.genre_ids)):
@@ -140,10 +136,6 @@ def admin_delete_movie(movie_id: int) -> dict[str, Any]:
     return {"message": f"Movie '{deleted['title']}' deleted.", "movie_id": deleted["movie_id"]}
 
 
-# ---------------------------------------------------------------------------
-# Genres CRUD
-# ---------------------------------------------------------------------------
-
 @router.post("/genres", status_code=status.HTTP_201_CREATED)
 def admin_create_genre(payload: GenrePayload) -> dict[str, Any]:
     with get_db_cursor(commit=True) as cur:
@@ -184,10 +176,6 @@ def admin_delete_genre(genre_id: int) -> dict[str, Any]:
             raise HTTPException(status_code=404, detail="Genre not found.")
     return {"message": f"Genre '{deleted['genre_name']}' deleted.", "genre_id": deleted["genre_id"]}
 
-
-# ---------------------------------------------------------------------------
-# Actors CRUD
-# ---------------------------------------------------------------------------
 
 @router.post("/actors", status_code=status.HTTP_201_CREATED)
 def admin_create_actor(payload: ActorPayload) -> dict[str, Any]:
@@ -243,10 +231,6 @@ def admin_delete_actor(actor_id: int) -> dict[str, Any]:
     return {"message": f"Actor '{deleted['name']}' deleted.", "actor_id": deleted["actor_id"]}
 
 
-# ---------------------------------------------------------------------------
-# Review Moderation (Delete ONLY — Phase 1: admins can delete user reviews, not edit them)
-# ---------------------------------------------------------------------------
-
 @router.get("/reviews")
 def admin_list_reviews() -> list[dict[str, Any]]:
     with get_db_cursor() as cur:
@@ -299,10 +283,6 @@ def admin_delete_review(user_id: int, movie_id: int) -> dict[str, Any]:
             raise HTTPException(status_code=404, detail="Review not found.")
     return {"message": "User review deleted.", "user_id": user_id, "movie_id": movie_id}
 
-
-# ---------------------------------------------------------------------------
-# User Account Management CRUD
-# ---------------------------------------------------------------------------
 
 @router.get("/users")
 def admin_list_users() -> list[dict[str, Any]]:
