@@ -68,16 +68,13 @@ function toQueryString(params) {
 }
 
 export const api = {
-  // System
   health: () => request('/api/health'),
 
-  // Auth
   register: (payload) => request('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
   getMe: () => request('/api/auth/me'),
   updateMe: (payload) => request('/api/auth/me', { method: 'PUT', body: JSON.stringify(payload) }),
 
-  // Movies & Catalog
   getStats: () => request('/api/movies/stats'),
   getTopRated: (limit = 5) => request(`/api/movies/top-rated${toQueryString({ limit })}`),
   getMovies: (filters = {}) => request(`/api/movies${toQueryString(filters)}`),
@@ -86,7 +83,6 @@ export const api = {
   getActors: (q = '') => request(`/api/actors${toQueryString({ q })}`),
   getActorDetail: (actorId) => request(`/api/actors/${actorId}`),
 
-  // Watchlists
   getWatchlists: () => request('/api/watchlists'),
   createWatchlist: (name) => request('/api/watchlists', { method: 'POST', body: JSON.stringify({ name }) }),
   renameWatchlist: (watchlistId, name) =>
@@ -106,18 +102,15 @@ export const api = {
   removeMovieFromWatchlist: (watchlistId, movieId) =>
     request(`/api/watchlists/${watchlistId}/movies/${movieId}`, { method: 'DELETE' }),
 
-  // Ratings & Reviews
   getMyRatings: () => request('/api/ratings/me'),
   upsertRating: (movieId, payload) =>
     request(`/api/movies/${movieId}/rating`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteMyRating: (movieId) =>
     request(`/api/movies/${movieId}/rating`, { method: 'DELETE' }),
 
-  // Recommendations
   getRecommendations: (limit = 10) =>
     request(`/api/recommendations${toQueryString({ limit })}`),
 
-  // Admin Operations
   adminCreateMovie: (payload) =>
     request('/api/admin/movies', { method: 'POST', body: JSON.stringify(payload) }),
   adminUpdateMovie: (movieId, payload) =>

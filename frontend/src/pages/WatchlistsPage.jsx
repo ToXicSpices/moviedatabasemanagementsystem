@@ -11,12 +11,10 @@ export default function WatchlistsPage({ showToast }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [loading, setLoading] = useState(true);
 
-  // Create & rename forms
   const [newName, setNewName] = useState('');
   const [renaming, setRenaming] = useState(false);
   const [renameValue, setRenameValue] = useState('');
 
-  // Quick-add movie to active watchlist
   const [addMovieId, setAddMovieId] = useState('');
   const [addStatus, setAddStatus] = useState('planned');
 
@@ -160,7 +158,6 @@ export default function WatchlistsPage({ showToast }) {
       </div>
 
       <div className="watchlist-layout">
-        {/* Left Sidebar */}
         <aside className="panel" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <form className="form-grid" onSubmit={handleCreateWatchlist}>
             <div className="field">
@@ -203,7 +200,6 @@ export default function WatchlistsPage({ showToast }) {
           </div>
         </aside>
 
-        {/* Active Watchlist Details */}
         <section className="panel">
           {!activeWatchlist ? (
             <div className="empty-state">Create or select a watchlist on the left to manage movies.</div>
@@ -246,7 +242,6 @@ export default function WatchlistsPage({ showToast }) {
                 )}
               </div>
 
-              {/* Add Movie Bar */}
               {availableToAdd.length > 0 && (
                 <form
                   onSubmit={handleAddMovie}
@@ -293,7 +288,6 @@ export default function WatchlistsPage({ showToast }) {
                 </form>
               )}
 
-              {/* Status Filter Pills */}
               <div className="genre-pills">
                 {['all', 'planned', 'watched'].map((st) => (
                   <button
@@ -311,7 +305,6 @@ export default function WatchlistsPage({ showToast }) {
                 ))}
               </div>
 
-              {/* Watchlist Movies Table */}
               {filteredMovies.length === 0 ? (
                 <div className="empty-state">No movies in this view yet.</div>
               ) : (

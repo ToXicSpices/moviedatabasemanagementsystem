@@ -132,10 +132,8 @@ All seeded accounts use PBKDF2-SHA256 (`600,000` iterations). You can also regis
 ## Running Automated Tests
 
 ```powershell
-# Unit & RBAC tests (no live database required)
 python -m unittest backend/tests/test_api.py -v
 
-# Optional: include live PostgreSQL end-to-end CRUD tests (after seeding DB)
 $env:RUN_LIVE_DB_TESTS="1"
 python -m unittest backend/tests/test_api.py -v
 ```

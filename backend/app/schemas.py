@@ -12,10 +12,6 @@ def _strip_non_empty(value: str, field_name: str) -> str:
     return cleaned
 
 
-# ---------------------------------------------------------------------------
-# Auth & User Schemas
-# ---------------------------------------------------------------------------
-
 class RegisterRequest(BaseModel):
     name: str = Field(..., max_length=100)
     email: str = Field(..., max_length=255)
@@ -88,10 +84,6 @@ class AdminUserUpdateRequest(BaseModel):
         return cleaned
 
 
-# ---------------------------------------------------------------------------
-# Catalog Schemas (Movies, Genres, Actors)
-# ---------------------------------------------------------------------------
-
 class GenrePayload(BaseModel):
     genre_name: str = Field(..., max_length=100)
 
@@ -161,10 +153,6 @@ class MoviePayload(BaseModel):
         cleaned = v.strip()
         return cleaned or None
 
-
-# ---------------------------------------------------------------------------
-# Watchlist & Rating Schemas
-# ---------------------------------------------------------------------------
 
 class WatchlistPayload(BaseModel):
     name: str = Field(..., max_length=100)

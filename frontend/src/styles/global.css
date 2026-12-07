@@ -42,7 +42,6 @@ hr {
   margin: 12px 0;
 }
 
-/* Layout */
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -57,7 +56,6 @@ hr {
   flex: 1;
 }
 
-/* Navbar */
 .navbar {
   background-color: #ffffff;
   border-bottom: 1px solid #cccccc;
@@ -115,7 +113,6 @@ hr {
   color: #222222;
 }
 
-/* Badges & Tags */
 .role-badge {
   display: inline-block;
   font-size: 11px;
@@ -161,7 +158,6 @@ hr {
   color: #1a56b0;
 }
 
-/* Buttons */
 .btn {
   display: inline-block;
   padding: 5px 11px;
@@ -235,7 +231,6 @@ hr {
   font-size: 12px;
 }
 
-/* Containers & Panels */
 .panel,
 .hero-panel,
 .filter-bar {
@@ -290,7 +285,6 @@ hr {
   color: #555555;
 }
 
-/* Section Headers */
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -312,7 +306,6 @@ hr {
   margin: 0;
 }
 
-/* Forms & Controls */
 .form-grid {
   display: flex;
   flex-direction: column;
@@ -354,7 +347,6 @@ hr {
   min-height: 76px;
 }
 
-/* Filter Chips */
 .genre-pills {
   display: flex;
   flex-wrap: wrap;
@@ -381,7 +373,6 @@ hr {
   color: #ffffff;
 }
 
-/* Top Rated & Movie Grid */
 .top-rated-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -446,7 +437,6 @@ hr {
   color: #555555;
 }
 
-/* Movie Detail & Cast */
 .detail-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -506,7 +496,6 @@ hr {
   flex-wrap: wrap;
 }
 
-/* Watchlists Layout */
 .watchlist-layout {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -548,7 +537,6 @@ hr {
   gap: 6px;
 }
 
-/* Tables */
 .table-wrap {
   overflow-x: auto;
 }
@@ -574,7 +562,6 @@ th {
   color: #222222;
 }
 
-/* Tabs */
 .tabs {
   display: flex;
   gap: 6px;
@@ -600,7 +587,6 @@ th {
   font-weight: bold;
 }
 
-/* Recommendations */
 .reason-list {
   margin: 6px 0 0 0;
   padding-left: 18px;
@@ -612,7 +598,6 @@ th {
   margin-bottom: 2px;
 }
 
-/* Alerts & Toast */
 .alert {
   padding: 9px 12px;
   border: 1px solid #cccccc;
@@ -658,7 +643,6 @@ th {
   color: #9b1c1c;
 }
 
-/* Demo accounts box */
 .demo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -702,7 +686,6 @@ th {
   cursor: pointer;
 }
 
-/* Small utility text */
 .muted-text {
   font-size: 12px;
   color: #666666;

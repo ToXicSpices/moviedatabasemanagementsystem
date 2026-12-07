@@ -12,7 +12,6 @@ from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import ValidationError
 
-# Ensure backend/ is importable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.dependencies import get_current_user, require_admin
@@ -75,7 +74,6 @@ class TestSecurityAndSchemas(unittest.TestCase):
         self.assertIsNone(decode_access_token(token + "tampered"))
 
     def test_phase2_schema_constraints(self):
-        # Release year must be 1888..2100 (Phase 1 specifically forbids 1776)
         with self.assertRaises(ValidationError):
             MoviePayload(title="Old Film", release_year=1776, runtime=90)
         with self.assertRaises(ValidationError):
@@ -83,7 +81,6 @@ class TestSecurityAndSchemas(unittest.TestCase):
         with self.assertRaises(ValidationError):
             MoviePayload(title="   ", release_year=2020, runtime=100)
 
-        # Rating must be 1.0..10.0
         with self.assertRaises(ValidationError):
             RatingUpsertRequest(rating_value=0.5)
         with self.assertRaises(ValidationError):
@@ -92,16 +89,13 @@ class TestSecurityAndSchemas(unittest.TestCase):
         self.assertEqual(valid_rating.rating_value, 8.7)
         self.assertEqual(valid_rating.review_text, "Great!")
 
-        # Watchlist status must be planned or watched
         with self.assertRaises(ValidationError):
             WatchlistMovieAddRequest(movie_id=1, status="dropped")
 
-        # Register email normalization
         reg = RegisterRequest(name="  Alice ", email=" Alice@Example.COM ", password="Password1!")
         self.assertEqual(reg.name, "Alice")
         self.assertEqual(reg.email, "alice@example.com")
 
-        # CastAssignment accepts either actor_id or actor_name, but not neither
         by_id = CastAssignment(actor_id=3, playing="Lead")
         self.assertEqual(by_id.actor_id, 3)
         by_name = CastAssignment(actor_name="  Cillian Murphy ", playing="  Oppenheimer ")
@@ -145,7 +139,6 @@ class TestAuthRbacAndRoutes(unittest.TestCase):
             self.assertEqual(ctx.exception.status_code, 403)
 
     def test_admin_review_moderation_policy_delete_only(self):
-        # Verify OpenAPI schema exposes ONLY DELETE on /api/admin/reviews/{user_id}/{movie_id}
         schema = app.openapi()
         review_path = schema["paths"]["/api/admin/reviews/{user_id}/{movie_id}"]
         self.assertIn("delete", review_path)
@@ -190,7 +183,6 @@ class TestAuthRbacAndRoutes(unittest.TestCase):
                 CastAssignment(actor_name="Emily Blunt", playing="Kitty Oppenheimer"),
             ],
         )
-        # First actor not found -> inserted as actor_id 41; second actor already exists as actor_id 9
         fake_cur = FakeCursor(
             fetchone_results=[
                 None,

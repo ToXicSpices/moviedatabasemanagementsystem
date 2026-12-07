@@ -16,7 +16,6 @@ export default function AdminPage({ showToast }) {
   const { isAuthenticated, isAdmin, user } = useAuth();
   const [tab, setTab] = useState('movies');
 
-  // Shared catalog data
   const [movies, setMovies] = useState([]);
   const [genres, setGenres] = useState([]);
   const [actors, setActors] = useState([]);
@@ -24,23 +23,19 @@ export default function AdminPage({ showToast }) {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Movie form state
   const [editingMovieId, setEditingMovieId] = useState(null);
   const [movieForm, setMovieForm] = useState(EMPTY_MOVIE_FORM);
   const [castActorName, setCastActorName] = useState('');
   const [castActorDob, setCastActorDob] = useState('');
   const [castPlaying, setCastPlaying] = useState('');
 
-  // Genre form state
   const [editingGenreId, setEditingGenreId] = useState(null);
   const [genreName, setGenreName] = useState('');
 
-  // Actor form state
   const [editingActorId, setEditingActorId] = useState(null);
   const [actorName, setActorName] = useState('');
   const [actorDob, setActorDob] = useState('');
 
-  // User form state
   const [editingUserId, setEditingUserId] = useState(null);
   const [userForm, setUserForm] = useState({ name: '', email: '', password: '', role: 'user' });
 
@@ -95,7 +90,6 @@ export default function AdminPage({ showToast }) {
     );
   }
 
-  // ---------------- Movies CRUD ----------------
   const startEditMovie = async (movieId) => {
     try {
       const detail = await api.getMovieDetail(movieId);
@@ -228,7 +222,6 @@ export default function AdminPage({ showToast }) {
     }
   };
 
-  // ---------------- Genres CRUD ----------------
   const submitGenre = async (e) => {
     e.preventDefault();
     if (!genreName.trim()) return;
@@ -259,7 +252,6 @@ export default function AdminPage({ showToast }) {
     }
   };
 
-  // ---------------- Actors CRUD ----------------
   const submitActor = async (e) => {
     e.preventDefault();
     if (!actorName.trim()) return;
@@ -292,7 +284,6 @@ export default function AdminPage({ showToast }) {
     }
   };
 
-  // ---------------- Reviews Moderation (Delete ONLY) ----------------
   const deleteReview = async (rev) => {
     if (!window.confirm(`Delete ${rev.user_name}'s review of "${rev.movie_title}"?`)) return;
     try {
@@ -304,7 +295,6 @@ export default function AdminPage({ showToast }) {
     }
   };
 
-  // ---------------- Users CRUD ----------------
   const submitUser = async (e) => {
     e.preventDefault();
     try {
@@ -376,7 +366,6 @@ export default function AdminPage({ showToast }) {
         <div className="empty-state">Loading administrative data...</div>
       ) : null}
 
-      {/* MOVIES TAB */}
       {!loading && tab === 'movies' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <section className="panel">
@@ -570,7 +559,6 @@ export default function AdminPage({ showToast }) {
         </div>
       )}
 
-      {/* GENRES TAB */}
       {!loading && tab === 'genres' && (
         <div className="detail-grid">
           <section className="panel">
@@ -655,7 +643,6 @@ export default function AdminPage({ showToast }) {
         </div>
       )}
 
-      {/* ACTORS TAB */}
       {!loading && tab === 'actors' && (
         <div className="detail-grid">
           <section className="panel">
@@ -754,7 +741,6 @@ export default function AdminPage({ showToast }) {
         </div>
       )}
 
-      {/* REVIEWS MODERATION TAB */}
       {!loading && tab === 'reviews' && (
         <section className="panel">
           <div className="section-header">
@@ -802,7 +788,6 @@ export default function AdminPage({ showToast }) {
         </section>
       )}
 
-      {/* USERS TAB */}
       {!loading && tab === 'users' && (
         <div className="detail-grid">
           <section className="panel">

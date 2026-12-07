@@ -22,7 +22,6 @@ def get_recommendations(
     user_id = current_user["user_id"]
 
     with get_db_cursor() as cur:
-        # 1. Inspect user's taste profile (top genres & top actors) and excluded count
         cur.execute(
             """
             WITH user_signals AS (
@@ -103,7 +102,6 @@ def get_recommendations(
         )
         excluded_count = int(cur.fetchone()["excluded_count"])
 
-        # 2. Score and rank unwatched, unrated movies using SQL CTEs
         cur.execute(
             """
             WITH seen_movies AS (
