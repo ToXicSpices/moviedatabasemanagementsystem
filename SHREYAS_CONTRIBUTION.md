@@ -1,7 +1,7 @@
 
 # Contributions
 
-I worked mostly on the frontend development of the Movie Database Management System. I contributed to movie browsing pages, actor information, movie details, and watchlist features. 
+I worked mostly on the frontend development of the Movie Database Management System. I contributed to movie browsing pages, actor information, movie details, and watchlist features. The work was done on liveshare collaboration so just listing to specify.
 
 ## Specifically what I Worked On
 
