@@ -1,0 +1,3 @@
+# Contributions  
+
+ I built the FastAPI backend and automated test suite connecting the React frontend to our 9-table PostgreSQL database. I set up the core application structure, psycopg2 connection pooling with SQL constraint error handling, Pydantic v2 validation schemas, and PBKDF2-SHA256 + JWT authentication with role-based access control (user vs. admin). I also implemented all REST API routers covering user accounts, movie search/filtering, cast/genre catalogs, ratings and reviews, multi-watchlist CRUD, SQL CTE-based personalized recommendations, and admin management/moderation. Finally, I added a unittest test suite to verify password hashing, JWT security, RBAC enforcement, schema validation, and end-to-end PostgreSQL CRUD operations.
